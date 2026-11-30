@@ -637,6 +637,21 @@
     overflow: hidden;
 }
 
+/* 参照切れエントリ — 画像なしの枠だけ表示して警告色で示す */
+.preview-grid .preview-item.missing .preview-thumb-placeholder {
+    width: 72px;
+    height: 72px;
+    border-radius: var(--radius-sm);
+    border-width: 1px;
+    border-color: var(--border-subtle);
+    background-color: var(--bg-input);
+    margin-top: 2px;
+}
+
+.preview-grid .preview-item.missing .preview-name {
+    color: #c0392b;
+}
+
 .preview-grid .preview-remove-btn {
     width: 72px;
     height: 16px;

@@ -151,18 +151,23 @@ namespace Moruton.Gimmicks.Editor
             var prop = _so.FindProperty(propertyPath);
             if (prop == null || !prop.isArray) return;
 
-            // ドロップゾーンのラベル更新
+            // ドロップゾーンのラベル更新（参照切れを除外した実効件数を表示）
             var dropzoneName = GetDropzoneNameForPreview(previewElementName);
             if (dropzoneName != null)
             {
-                var label = _root.Q<Label>(className: "mesh-dropzone-label");
                 var dropzone = _root.Q<VisualElement>(dropzoneName);
                 if (dropzone != null)
                 {
                     var dropLabel = dropzone.Q<Label>(className: "mesh-dropzone-label");
                     if (dropLabel != null)
                     {
-                        dropLabel.text = prop.arraySize == 0 ? "" : prop.arraySize.ToString();
+                        int validCount = 0;
+                        for (int i = 0; i < prop.arraySize; i++)
+                        {
+                            if (prop.GetArrayElementAtIndex(i).objectReferenceValue as GameObject != null)
+                                validCount++;
+                        }
+                        dropLabel.text = validCount == 0 ? "" : validCount.ToString();
                     }
                 }
             }
@@ -170,24 +175,39 @@ namespace Moruton.Gimmicks.Editor
             for (int i = 0; i < prop.arraySize; i++)
             {
                 var go = prop.GetArrayElementAtIndex(i).objectReferenceValue as GameObject;
-                if (go == null) continue;
 
-                var previewTex = GetPreviewTexture(go);
-
-                // プレビューアイテム（画像＋削除ボタン）
+                // プレビューアイテム（画像＋削除ボタン）。参照切れも表示して削除可能にする
                 var item = new VisualElement();
                 item.AddToClassList("preview-item");
 
-                var img = new Image();
-                if (previewTex != null)
-                    img.image = previewTex;
-                img.AddToClassList("preview-thumb-large");
-                item.Add(img);
+                if (go != null)
+                {
+                    var previewTex = GetPreviewTexture(go);
 
-                // メッシュ名
-                var nameLabel = new Label(go.name);
-                nameLabel.AddToClassList("preview-name");
-                item.Add(nameLabel);
+                    var img = new Image();
+                    if (previewTex != null)
+                        img.image = previewTex;
+                    img.AddToClassList("preview-thumb-large");
+                    item.Add(img);
+
+                    // メッシュ名
+                    var nameLabel = new Label(go.name);
+                    nameLabel.AddToClassList("preview-name");
+                    item.Add(nameLabel);
+                }
+                else
+                {
+                    item.AddToClassList("missing");
+
+                    // 画像の代わりの空枠（通常サムネイルと同サイズ）
+                    var placeholder = new VisualElement();
+                    placeholder.AddToClassList("preview-thumb-placeholder");
+                    item.Add(placeholder);
+
+                    var missingLabel = new Label("参照なし");
+                    missingLabel.AddToClassList("preview-name");
+                    item.Add(missingLabel);
+                }
 
                 // 削除ボタン
                 var capturedPath = propertyPath;
