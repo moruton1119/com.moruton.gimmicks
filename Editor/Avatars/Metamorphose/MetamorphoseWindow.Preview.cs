@@ -162,7 +162,7 @@ namespace Moruton.Gimmicks.Editor
                     var dropLabel = dropzone.Q<Label>(className: "mesh-dropzone-label");
                     if (dropLabel != null)
                     {
-                        dropLabel.text = prop.arraySize == 0 ? "Drop meshes here" : $"{prop.arraySize} mesh(es) — drop to add";
+                        dropLabel.text = prop.arraySize == 0 ? "" : prop.arraySize.ToString();
                     }
                 }
             }

@@ -1,12 +1,12 @@
 {
   "items": [
     {"key": "step1_title", "value": "ステップ①：基本設定"},
-    {"key": "step1_description", "value": "ギミックを入れたいアバターと、変身前に非表示にしたい衣装を設定します。"},
+    {"key": "step1_description", "value": "ギミックを入れたいアバターと、変身後に非表示にしたい衣装を設定します。"},
     {"key": "step1_avatar_label", "value": "アバターを選択"},
     {"key": "step1_model", "value": "変身後モデル"},
     {"key": "step1_animator", "value": "アニメーター"},
     {"key": "step1_before_clothes_label", "value": "Step 1: 変身前の服"},
-    {"key": "step1_before_clothes_help", "value": "変身前に非表示にしたい衣装のメッシュを設定してください。Hierarchyから直接ドラッグ＆ドロップで追加できます。"},
+    {"key": "step1_before_clothes_help", "value": "変身後に非表示にしたい衣装のメッシュを設定してください。Hierarchyから直接ドラッグ＆ドロップで追加できます。"},
     {"key": "step1_before_clothes_field", "value": "変身前の衣装（メッシュ）"},
     
     {"key": "step2_title", "value": "ステップ②：変身後の衣装を準備"},
@@ -29,10 +29,6 @@
     {"key": "step3_title", "value": "ステップ③：ギミックの色を変更"},
     {"key": "step3_description", "value": "変身エフェクトの色などを変更します。"},
     {"key": "step3_color_label", "value": "Step 3: ギミックカラー"},
-    
-    {"key": "step4_finish_label", "value": "Step 4: アニメーション生成"},
-    {"key": "step4_anim_help", "value": "設定が完了したら、必ず下のボタンを押してアニメーションを生成してください。アニメーションが生成されるまで変身ギミックは機能しません。"},
-    {"key": "step4_generate_button", "value": "アニメーションを生成"},
     
     {"key": "tab_main", "value": "メイン"},
     {"key": "tab_colabo", "value": "コラボ"},
@@ -63,6 +59,7 @@
     {"key": "dev_colabo_item_target", "value": "コラボアイテムターゲット"},
     {"key": "dev_colabo_shop_tex", "value": "コラボショップテクスチャ"},
     {"key": "dev_colabo_shop_info", "value": "コラボショップ情報"},
+    {"key": "dev_fade_transform_label", "value": "フェード演出の配置設定"},
     {"key": "dev_material_label", "value": "演出用マテリアル"},
     {"key": "dev_fade_head_material", "value": "頭部用マテリアル"},
     {"key": "dev_fade_body_material", "value": "胴体用マテリアル"},

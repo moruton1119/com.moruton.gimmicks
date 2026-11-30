@@ -49,11 +49,11 @@ namespace Moruton.Gimmicks.Editor
             root.Q<Label>("fg-fade-title").text = L("step4_fade_fx_title");
 
             // Dev ページのラベル
-            root.Q<Label>("fg3-basic").text = LC("dev_basic_label");
-            root.Q<Label>("fg3-targets").text = LC("dev_target_label");
-            root.Q<Label>("fg3-fade-transforms").text = LC("dev_fade_transform_label");
-            root.Q<Label>("fg3-materials").text = LC("dev_material_label");
-            root.Q<Label>("fg3-gimmick-color").text = LC("dev_gimmick_color_targets");
+            root.Q<Label>("fg3-basic").text = L("dev_basic_label");
+            root.Q<Label>("fg3-targets").text = L("dev_target_label");
+            root.Q<Label>("fg3-fade-transforms").text = L("dev_fade_transform_label");
+            root.Q<Label>("fg3-materials").text = L("dev_material_label");
+            root.Q<Label>("fg3-gimmick-color").text = L("dev_gimmick_color_targets");
             root.Q<Label>("fg3-banner").text = "Banner Ad URLs";
             root.Q<Label>("fg3-protected-anim").text = "Protected Animation";
         }

@@ -1,12 +1,12 @@
 {
   "items": [
     {"key": "step1_title", "value": "Step 1: Basic Settings"},
-    {"key": "step1_description", "value": "Set the avatar and the outfit to hide before transformation."},
+    {"key": "step1_description", "value": "Set the avatar and the outfit to hide after transformation."},
     {"key": "step1_avatar_label", "value": "Select Avatar"},
     {"key": "step1_model", "value": "Transformed Model"},
     {"key": "step1_animator", "value": "Animator"},
     {"key": "step1_before_clothes_label", "value": "Step 1: Outfit Before Transformation"},
-    {"key": "step1_before_clothes_help", "value": "Set the meshes of the outfit you want to hide before transformation. You can drag and drop meshes directly from the Hierarchy."},
+    {"key": "step1_before_clothes_help", "value": "Set the meshes of the outfit you want to hide after transformation. You can drag and drop meshes directly from the Hierarchy."},
     {"key": "step1_before_clothes_field", "value": "Pre-transformation meshes"},
     
     {"key": "step2_title", "value": "Step 2: Prepare Outfit After Transformation"},
@@ -29,10 +29,6 @@
     {"key": "step3_title", "value": "Step 3: Change Gimmick Color"},
     {"key": "step3_description", "value": "Change the color of the transformation effect."},
     {"key": "step3_color_label", "value": "Step 3: Gimmick Color"},
-    
-    {"key": "step4_finish_label", "value": "Step 4: Generate Animation"},
-    {"key": "step4_anim_help", "value": "Once setup is complete, press the button below to generate animations. The transformation gimmick will not work until animations are generated."},
-    {"key": "step4_generate_button", "value": "Generate Animation"},
     
     {"key": "tab_main", "value": "Main"},
     {"key": "tab_colabo", "value": "Colabo"},
@@ -63,6 +59,7 @@
     {"key": "dev_colabo_item_target", "value": "Collaboration Item Target"},
     {"key": "dev_colabo_shop_tex", "value": "Collaboration Shop Texture"},
     {"key": "dev_colabo_shop_info", "value": "Collaboration Shop Info"},
+    {"key": "dev_fade_transform_label", "value": "Fade Transform Settings"},
     {"key": "dev_material_label", "value": "Effect Materials"},
     {"key": "dev_fade_head_material", "value": "Head Material"},
     {"key": "dev_fade_body_material", "value": "Body Material"},
