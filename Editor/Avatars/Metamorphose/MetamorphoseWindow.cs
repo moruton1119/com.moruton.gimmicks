@@ -36,7 +36,7 @@ namespace Moruton.Gimmicks.Editor
             "https://moruton.booth.pm/items/7575133",
             "https://moruton.booth.pm/items/7698424",
             "https://moruton.booth.pm/items/7341440",
-            "https://moruton.booth.pm/items/6173517",
+            "https://moruton.booth.pm/items/9233499",
         };
         // ═══════════════════════════════════════════════════════════
 
