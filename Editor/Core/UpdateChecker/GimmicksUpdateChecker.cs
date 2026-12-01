@@ -341,17 +341,17 @@ namespace Moruton.Gimmicks.Core
                 string key = versionsBlock.Substring(start + 1, end - start - 1);
 
                 // キーの直後に : がある場合のみバージョンキーと判定
-                int colonIdx = versionsBlock.IndexOf(':', end);
-                if (colonIdx != -1 && colonIdx < versionsBlock.Length)
+                // ※ 値文字列(unity "2022.3" 等)を誤ってキーと判定しないよう、
+                //    コロンは引用符閉じの直後(ホワイトスペースを除く)に来ることを要求する
+                int idxAfterKey = end + 1;
+                while (idxAfterKey < versionsBlock.Length && char.IsWhiteSpace(versionsBlock[idxAfterKey]))
+                    idxAfterKey++;
+                bool isKey = idxAfterKey < versionsBlock.Length && versionsBlock[idxAfterKey] == ':';
+                if (isKey)
                 {
-                    int nextBrace = versionsBlock.IndexOf('{', colonIdx);
-                    int nextQuote = versionsBlock.IndexOf('"', colonIdx);
-                    if (nextBrace != -1 && (nextQuote == -1 || nextBrace < nextQuote))
+                    if (SemVer.TryParse(key, out _))
                     {
-                        if (SemVer.TryParse(key, out _))
-                        {
-                            versions.Add(key);
-                        }
+                        versions.Add(key);
                     }
                 }
 

@@ -33,10 +33,10 @@ namespace Moruton.Gimmicks.Editor
         // ═══════════════════════════════════════════════════════════
         private static readonly string[] DefaultBannerUrls =
         {
+            "https://moruton.booth.pm/items/9233499",
             "https://moruton.booth.pm/items/7575133",
             "https://moruton.booth.pm/items/7698424",
             "https://moruton.booth.pm/items/7341440",
-            "https://moruton.booth.pm/items/9233499",
         };
         // ═══════════════════════════════════════════════════════════
 
